@@ -1733,31 +1733,37 @@ Authorization: Bearer {access_token}
 
 ```json
 {
-    "@odata.context": "https://api.businesscentral.dynamics.com/v2.0/30eb258d-51a4-4f58-9c88-bf72d4d3325a/DEMO/api/virtualOfficeGroup/integration/v1.0/$metadata#companies(db22931c-25f2-f011-8405-000d3a88d306)/outboundTransfers/$entity",
-    "@odata.etag": "W/\"JzE5Ozg4NjAyNDE5NzEwMzgxMDQ2ODAxOzAwOyc=\"",
-    "id": "b9f27ed5-9ec8-f111-a056-002248d2c55e",
-    "documentNo": "1103",
-    "locationCode": "ALMACEN 1",
-    "destinationCode": "ALMACEN 2",
-    "lastModifiedDateTime": "2026-10-15T13:46:36.977Z",
-    "outboundTransferLines": [
-        {
-            "@odata.etag": "W/\"JzE4OzExNzUxMTg4NjMwNTAwNjY4MDE7MDA7Jw==\"",
-            "id": "91a322bb-9ec8-f111-a056-002248d2c55e",
-            "documentId": "1103",
-            "sequence": 10000,
-            "locationCode": "1001",
-            "variantCode": "",
-            "description": "SAL",
-            "quantity": 10,
-            "netWeight": 0,
-            "tareWeight": 0,
-            "quantityReceived": 0,
-            "quantityOutstanding": 0,
-            "quantityShipped": 10,
-            "lastModifiedDateTime": "2026-10-15T13:47:42.5Z"
-        }
-    ]
+            "@odata.etag": "W/\"JzE5Ozk5MDIwNjc0NTY1OTU2MDkxNDYxOzAwOyc=\"",
+            "id": "b8d86d6e-3ce8-f111-84e4-7ced8da90956",
+            "documentNo": "1135",
+            "locationCode": "ALMACEN 1",
+            "destinationCode": "ALMACEN 2",
+            "status": "Released",
+            "hasShippedLines": true,
+            "completelyShipped": true,
+            "completelyReceived": false,
+            "lastModifiedDateTime": "2026-11-24T19:48:43.053Z",
+            "outboundTransferLines": [
+                {
+                    "@odata.etag": "W/\"JzIwOzEyMTA1MTg5MTE5MTkyMjMzNTU0MTswMDsn\"",
+                    "id": "6a16b88f-3ce8-f111-84e4-7ced8da90956",
+                    "documentId": "1135",
+                    "sequence": 10000,
+                    "lineObjectNumber": "1001",
+                    "variantCode": "",
+                    "description": "SAL",
+                    "quantity": 90,
+                    "unitOfMeasureCode": "KG",
+                    "netWeight": 0,
+                    "tareWeight": 0,
+                    "quantityReceived": 0,
+                    "quantityOutstanding": 0,
+                    "quantityShipped": 90,
+                    "completelyShipped": true,
+                    "completelyReceived": false,
+                    "lastModifiedDateTime": "2026-11-24T19:48:42.973Z"
+                }
+            ]
 }
 ```
 
@@ -1770,6 +1776,10 @@ Authorization: Bearer {access_token}
 | documentNo | Text[20] | Número del documento de transferencia entrante. |
 | locationCode | Text[20] | Código del almacén. |
 | destinationCode | Text[20] | Código del almacén de destino. |
+| status | Text[20] | Estado del documento de transferencia entrante. |
+| hasShippedLines | Boolean | Indica si el documento tiene líneas enviadas. |
+| completelyShipped | Boolean | Indica si todas las líneas del documento han sido enviadas. |
+| completelyReceived | Boolean | Indica si todas las líneas del documento han sido recibidas. |
 | lastModifiedDateTime | DateTime | Fecha y hora de la última modificación del registro. |
 
 **Campos de la respuesta (Líneas)**
@@ -1787,6 +1797,8 @@ Authorization: Bearer {access_token}
 | quantityReceived | Decimal | Cantidad recibida. |
 | quantityOutstanding | Decimal | Cantidad pendiente de recibir. |
 | quantityShipped | Decimal | Cantidad enviada |
+| completelyShipped | Boolean | Indica si la línea ha sido completamente enviada. |
+| completelyReceived | Boolean | Indica si la línea ha sido completamente recibida. |
 | lastModifiedDateTime | DateTime | Fecha y hora de la última modificación del registro. |
 
 
