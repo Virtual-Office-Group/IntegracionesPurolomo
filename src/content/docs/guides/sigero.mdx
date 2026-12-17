@@ -2045,10 +2045,9 @@ Authorization: Bearer {access_token}
             "unitOfMeasureCode": "PCS",
             "locationCode": "ALMACEN 2",
             "quantity": 10,
+            "qtyToShip": 10,
             "shippedQuantity": 10,
             "invoicedQuantity": 0,
-            "pickQtyToHandle": 0,
-            "pickedQuantity": 100
         }
     ]
 }
@@ -2083,10 +2082,10 @@ Authorization: Bearer {access_token}
 | unitOfMeasureCode | Text[10] | Código de la unidad de medida. |
 | locationCode | Text[20] | Código del almacén. |
 | quantity | Decimal | Cantidad solicitada. |
+| qtyToShip | Decimal | Cantidad pendiente por enviar. |
 | shippedQuantity | Decimal | Cantidad ya enviada. |
 | invoicedQuantity | Decimal | Cantidad facturada. |
-| pickQtyToHandle | Decimal | Cantidad pendiente por preparar para envío. |
-| pickedQuantity | Decimal | Cantidad ya preparada para envío. |
+
 
 
 ## Consumo Pedidos Devoluciones de Venta
