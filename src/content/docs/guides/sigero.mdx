@@ -1739,6 +1739,8 @@ Authorization: Bearer {access_token}
             "locationCode": "ALMACEN 1",
             "destinationCode": "ALMACEN 2",
             "status": "Released",
+            "shippingAgentCode": "CDGD",
+            "shippingVehicleCode": "DR4356",
             "hasShippedLines": true,
             "completelyShipped": true,
             "completelyReceived": false,
@@ -1776,6 +1778,8 @@ Authorization: Bearer {access_token}
 | documentNo | Text[20] | Número del documento de transferencia entrante. |
 | locationCode | Text[20] | Código del almacén. |
 | destinationCode | Text[20] | Código del almacén de destino. |
+| shippingAgentCode | Text[20] | Código del transportista. |
+| shippingVehicleCode | Text[20] | Código del vehículo de envío. |
 | status | Text[20] | Estado del documento de transferencia entrante. |
 | hasShippedLines | Boolean | Indica si el documento tiene líneas enviadas. |
 | completelyShipped | Boolean | Indica si todas las líneas del documento han sido enviadas. |
@@ -1914,6 +1918,11 @@ Authorization: Bearer {access_token}
     "id": "84bc7f11-99c8-f111-a056-002248d2c55e",
     "documentNo": "106038",
     "locationCode": "ALMACEN 2",
+    "vendorId": "b4fe5182-c860-ef11-a672-000d3ac04166",
+    "vendorNumber": "10000",
+    "vendorName": "Fabrikam, Inc.",
+    "shippingAgentCode": "CDGD",
+    "shippingVehicleCode": "DR4356",
     "lastModifiedDateTime": "2026-10-15T13:05:24.247Z",
     "purchaseOrderLines": [
         {
@@ -1945,6 +1954,11 @@ Authorization: Bearer {access_token}
 | @odata.etag |  | Identificador de versión para control de concurrencia. |
 | id | GUID | Identificador único universal del registro. |
 | documentNo | Text[20] | Número del documento de compra. |
+| vendorId | GUID | Identificador único del proveedor en el sistema. |
+| vendorNumber | Text[20] | Número del proveedor en el sistema. |
+| vendorName | Text[100] | Nombre del proveedor en el sistema. |
+| shippingAgentCode | Text[20] | Código del transportista. |
+| shippingVehicleCode | Text[20] | Código del vehículo de envío. |
 | locationCode | Text[20] | Código del almacén. |
 | lastModifiedDateTime | DateTime | Fecha y hora de la última modificación del registro. |
 
@@ -2014,6 +2028,8 @@ Authorization: Bearer {access_token}
     "id": "c6002058-4ec8-f111-a056-002248373d44",
     "documentNo": "101026",
     "locationCode": "ALMACEN 2",
+    "shippingAgentCode": "CDGD",
+    "shippingVehicleCode": "DR4356",
     "systemCreatedAt": "2026-10-15T04:10:34.54Z",
     "systemModifiedAt": "2026-10-15T04:10:34.54Z",
     "salesOrderLines": [
@@ -2030,7 +2046,9 @@ Authorization: Bearer {access_token}
             "locationCode": "ALMACEN 2",
             "quantity": 10,
             "shippedQuantity": 10,
-            "invoicedQuantity": 0
+            "invoicedQuantity": 0,
+            "pickQtyToHandle": 0,
+            "pickedQuantity": 100
         }
     ]
 }
@@ -2045,6 +2063,8 @@ Authorization: Bearer {access_token}
 | id | Guid | El GUID (Identificador Único Global) interno de Business Central. |
 | documentNo | Text[20] | Código del número de pedido de venta. |
 | locationCode | Text[20] | Código del almacén. |
+| shippingAgentCode | Text[20] | Código del transportista. |
+| shippingVehicleCode | Text[20] | Código del vehículo de transporte. |
 | systemCreatedAt | DateTime | Sello de tiempo de la creación del registro. |
 | systemModifiedAt | DateTime | Sello de tiempo de la última edición. |
 
@@ -2065,6 +2085,9 @@ Authorization: Bearer {access_token}
 | quantity | Decimal | Cantidad solicitada. |
 | shippedQuantity | Decimal | Cantidad ya enviada. |
 | invoicedQuantity | Decimal | Cantidad facturada. |
+| pickQtyToHandle | Decimal | Cantidad pendiente por preparar para envío. |
+| pickedQuantity | Decimal | Cantidad ya preparada para envío. |
+
 
 ## Consumo Pedidos Devoluciones de Venta
 
@@ -2113,6 +2136,8 @@ Authorization: Bearer {access_token}
     "id": "8591d51f-9cc8-f111-a056-002248d2c55e",
     "documentNo": "1005",
     "locationCode": "ALMACEN 2",
+    "shippingAgentCode": "CDGD",
+    "shippingVehicleCode": "DR4356",
     "systemModifiedAt": "2026-10-15T13:27:11.137Z",
     "salesReturnOrderLines": [
         {
@@ -2143,6 +2168,8 @@ Authorization: Bearer {access_token}
 | id | Guid | El GUID (Identificador Único Global) interno de Business Central. |
 | documentNo | Text[20] | Código del número de pedido de devolución | 
 | locationCode | Text[20] | Código del almacén | 
+| shippingAgentCode | Text[20] | Código del transportista. |
+| shippingVehicleCode | Text[20] | Código del vehículo de transporte. |
 | systemModifiedAt | DateTime | Sello de tiempo de la última edición. |
 
 **Campos de la respuesta (Lineas)**
