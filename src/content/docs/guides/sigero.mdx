@@ -658,6 +658,7 @@ El parámetro "changeType" indica el tipo de cambio:
                 },
                 {
                     "code": "gdgdgdgdsd",
+                    package: "",    
                     "quantity": 3,
                     "expirationDate": "2026-07-17"
                 }
@@ -711,7 +712,16 @@ El parámetro "changeType" indica el tipo de cambio:
 | originCompany | Text[30] | Código de la compañía de origen para la línea. |
 | destinationCompany | Text[30] | Código de la compañía de destino para la línea. |
 
-#####v
+##### Lotes
+
+| Campo | Tipo de dato | Descripción |
+| :--- | :--- | :--- |
+| code | Text[50] | Código del lote del artículo. |
+| quantity | Decimal | Cantidad de artículos en el lote. |
+| ExpirationDate | Date | Fecha de vencimiento del lote. |
+| package | Text[50] | Código del paquete del lote. |
+
+#####
 
 #### Tipos de movimiento
 
@@ -777,9 +787,10 @@ Las transferencias salientes son aquellas que se realizan entre almacenes de la 
 
 | Campo | Tipo de dato | Descripción |
 | :--- | :--- | :--- |
-| code | Text[20] | Código del lote del artículo. |
+| code | Text[50] | Código del lote del artículo. |
 | quantity | Decimal | Cantidad de artículos en el lote. |
 | ExpirationDate | Date | Fecha de vencimiento del lote. |
+| package | Text[50] | Código del paquete del lote. |
 
 ###### 
 
@@ -816,6 +827,7 @@ body
             "ticketLinelots":[
                 {
                     "code": "gdgdgdg",
+                    "package": "",
                     "quantity": 1,
                     "ExpirationDate": "2026-07-17"
                 }
@@ -905,6 +917,7 @@ body
             "ticketLinelots":[
                 {
                     "code": "gdgdgdg",
+                    "package": "",
                     "quantity": 1,
                     "ExpirationDate": "2026-07-17"
                 }
@@ -922,6 +935,7 @@ body
             "ticketLinelots":[
                 {
                     "code": "gdgdgdg",
+                    "package": "",
                     "quantity": 1,
                     "ExpirationDate": "2026-07-17"
                 }
@@ -1002,6 +1016,7 @@ body
             "ticketLinelots":[
                 {
                     "code": "gdgdgdg",
+                    "package": "",
                     "quantity": 1,
                     "ExpirationDate": "2026-07-17"
                 },
@@ -1060,8 +1075,9 @@ El despacho de venta es el proceso mediante el cual los productos se envían des
 
 | Campo | Tipo de dato | Descripción |
 | :--- | :--- | :--- |
-| code | Text[20] | Código del lote del artículo. |
+| code | Text[50] | Código del lote del artículo. |
 | quantity | Decimal | Cantidad de artículos en el lote. |
+| package | Text[50] | Código del paquete del lote. (opcional) |
 | ExpirationDate | Date | Fecha de vencimiento del lote. (opcional) |
 
 
@@ -1100,11 +1116,13 @@ body
             "ticketLinelots":[
                 {
                     "code": "gdgdgdg",
+                    "package": "",
                     "quantity": 1,
                     "ExpirationDate": "2026-07-17"
                 },
                 {
                     "code": "gdgdgdgdsd",
+                    "package": "",
                     "quantity": 2,
                     "ExpirationDate": "2026-07-17"
                 }
@@ -1122,6 +1140,7 @@ body
             "ticketLinelots":[
                 {
                     "code": "gdgdgdg",
+                    "package": "",
                     "quantity": 1,
                     "ExpirationDate": "2026-07-17"
                 }
@@ -1160,6 +1179,15 @@ Las transferencias intercompañía son movimientos de inventario que se realizan
 | netWeight | Decimal | Peso neto de los artículos en la línea. |
 | tareWeight | Decimal | Peso tara de los artículos en la línea. (opcional) |
 | totalCost | Decimal | Costo total de los artículos en la línea. |
+
+#### lotes
+
+| Campo | Tipo de dato | Descripción |
+| :--- | :--- | :--- |
+| code | Text[50] | Código del lote del artículo. |
+| quantity | Decimal | Cantidad de artículos en el lote. |
+| ExpirationDate | Date | Fecha de vencimiento del lote. |
+| package | Text[50] | Código del paquete del lote. |
 
 #### Creación de ticket
 
@@ -1206,6 +1234,14 @@ body
             "netWeight": 56.9,
             "tareWeight": 0,
             "totalCost": 0,
+            "ticketLinelots":[
+                {
+                    "code": "gdgdgdg",
+                    "quantity": 1,
+                    "package": "",
+                    "ExpirationDate": "2026-07-17"
+                }
+            ]
         }
     ]
 }
@@ -1238,6 +1274,15 @@ Las entrada - préstamo recibidos son movimientos de inventario que se generan c
 | tareWeight | Decimal | Peso tara de los artículos en la línea. (opcional) |
 | totalCost | Decimal | Costo total de los artículos en la línea. |
 
+##### lotes
+
+| Campo | Tipo de dato | Descripción |
+| :--- | :--- | :--- |
+| code | Text[50] | Código del lote del artículo. | 
+| quantity | Decimal | Cantidad de artículos en el lote. |
+| package | Text[50] | Código del paquete del lote. (opcional) |
+| ExpirationDate | Date | Fecha de vencimiento del lote. (opcional) |
+
 #### Creación de ticket
 
 ```json
@@ -1266,7 +1311,14 @@ body
             "netWeight": 56.9,
             "tareWeight": 0,
             "totalCost": 0,
-            
+            "ticketLinelots":[
+                {
+                    "code": "gdgdgdg",
+                    "package": "",
+                    "quantity": 1,
+                    "ExpirationDate": "2026-07-17"
+                }
+            ]
         },
         {
             "itemNo": "1000",
@@ -1309,6 +1361,15 @@ Las salida - préstamo recibidos son movimientos de inventario que se generan cu
 | tareWeight | Decimal | Peso tara de los artículos en la línea. (opcional) |
 | totalCost | Decimal | Costo total de los artículos en la línea. (opcional) |
 
+##### lineas
+
+| Campo | Tipo de dato | Descripción |
+| :--- | :--- | :--- |
+| code | Text[50] | Código del lote del artículo. |
+| quantity | Decimal | Cantidad de artículos en el lote. |
+| ExpirationDate | Date | Fecha de vencimiento del lote. (opcional) |
+| package | Text[50] | Código del paquete del lote. (opcional) |
+
 #### Creación de ticket
 
 ```json
@@ -1337,6 +1398,14 @@ body
             "netWeight": 56.9,
             "tareWeight": 0,
             "totalCost": 0,
+            "ticketLinelots":[
+                {
+                    "code": "gdgdgdg",
+                    "package": "",
+                    "quantity": 1,
+                    "ExpirationDate": "2026-07-17"
+                }
+            ]
             
         },
         {
@@ -3131,6 +3200,7 @@ Authorization: Bearer {access_token}
             "variantCode": "",
             "locationCode": "ALMACEN 2",
             "lotNo": "GDGDGDG",
+            "packageNo": "",
             "expirationDate": "2026-10-17",
             "initialQuantity": 5,
             "remainingQuantity": 5,
@@ -3155,6 +3225,7 @@ Authorization: Bearer {access_token}
 | variantCode | Text[10] | Código de variante del artículo (si aplica). |
 | locationCode | Text[10] | Código del almacén o ubicación donde se encuentra el lote. |
 | lotNo | Text[20] | Número de lote asignado al artículo. |
+| packageNo | Text[20] | Número de paquete asociado al lote (si aplica). |
 | expirationDate | Date | Fecha de vencimiento del lote (si aplica). |
 | initialQuantity | Decimal | Cantidad inicial del lote al momento de su creación. |
 | remainingQuantity | Decimal | Cantidad restante del lote disponible en inventario. |
